@@ -1,0 +1,39 @@
+MIT License
+
+Copyright (c) 2026 Max Hayim
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the “Software”), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+IN THE SOFTWARE.
+
+
+---
+
+Third-Party Acknowledgments
+
+IPAWS Emergency Alerts is an independent, open-source MeshMonitor Auto Responder and Timer Trigger script designed to integrate with:
+
+- MeshMonitor (by Yeraze)
+- Meshtastic (open-source LoRa mesh networking platform)
+- MeshCore (open-source LoRa mesh networking platform)
+- FEMA IPAWS-OPEN public CAP alert feed (https://apps.fema.gov/IPAWSOPEN_EAS_SERVICE/rest/public/recent/)
+- U.S. Census Bureau FIPS state and county codes (public domain, embedded for geographic selection)
+
+This project relays public U.S. government Common Alerting Protocol (CAP) alerts. It does not scrape websites, originate alerts, reproduce EAS attention tones or SAME headers, or distribute credentials. It has no third-party runtime dependencies.
+
+All trademarks, logos, and brand names are the property of their respective owners. The project icon is original artwork and does not use any FEMA or DHS logo, seal, or government insignia.
+IPAWS Emergency Alerts is not affiliated with, endorsed by, or officially connected to the Federal Emergency Management Agency (FEMA), the U.S. Department of Homeland Security (DHS), the Federal Communications Commission (FCC), NOAA, the National Weather Service, MeshMonitor, Meshtastic, MeshCore, or any other referenced platform, provider, agency, or organization. It is not a replacement for official emergency alerting systems.

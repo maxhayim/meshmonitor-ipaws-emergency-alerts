@@ -1,0 +1,57 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Testing / coverage
+htmlcov/
+.coverage
+.coverage.*
+.pytest_cache/
+
+# IPAWS Emergency Alerts runtime data (settings, history, ledger)
+ipaws_data/
+state.json
+history.json
+test_request.json
+
+# Local configuration (do NOT commit secrets)
+.env.local
+.env.*.local
+*.env
+
+# Logs
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE / Editor
+.vscode/
+.idea/
+
+# Local security tooling state
+.prismor/
+
+# Temporary files
+*.tmp
+*.swp
+*.bak
+*.orig
+
+# Release build output
+dist/
+
+# Tailscale / VPN configs (if stored locally)
+tailscale/
+wg0.conf

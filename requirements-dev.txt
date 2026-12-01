@@ -1,0 +1,6 @@
+# IPAWS Emergency Alerts — test dependencies only.
+# The script itself uses the Python standard library and needs no packages.
+pytest>=7
+
+# Python 3.8 only: named time zones without the stdlib zoneinfo module
+backports.zoneinfo; python_version < "3.9"

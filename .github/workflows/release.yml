@@ -1,0 +1,53 @@
+name: Release
+
+# Runs only when a maintainer pushes a version tag (e.g. `git push origin v1.0.0`).
+# It creates a DRAFT release from docs/releases/<tag>.md and attaches the script,
+# the icon set, and a source bundle. Publishing the draft stays a manual step.
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install test dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Run tests (offline)
+        run: python -m pytest -q
+      - name: Check version consistency
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          VER="${TAG#v}"
+          grep -q "^#   version: ${VER}$" ipaws_emergency_alerts.py
+          grep -q "^IPAWS_VERSION = \"${TAG}\"$" ipaws_emergency_alerts.py
+          grep -q "^## \[${TAG}\]" CHANGELOG.md
+          test -f "docs/releases/${TAG}.md"
+      - name: Build release assets
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          mkdir -p dist
+          cp ipaws_emergency_alerts.py dist/
+          git archive --format=zip --prefix="meshmonitor-ipaws-emergency-alerts-${TAG}/" -o "dist/meshmonitor-ipaws-emergency-alerts-${TAG}.zip" HEAD
+          (cd docs/assets && zip -q "../../dist/ipaws-emergency-alerts-icons-${TAG}.zip" logo.svg logo.png icon-512.png icon-192.png favicon.ico)
+          (cd dist && sha256sum ipaws_emergency_alerts.py *.zip > SHA256SUMS.txt)
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          # Title follows the reference format: "v1.0.0 — Initial Release: <subtitle line>"
+          SUB="$(grep -m1 -E '^\*\*[^*:]+(: [^*]+)?\*\*$' "docs/releases/${TAG}.md" | sed 's/\*\*//g')"
+          TITLE="${TAG}${SUB:+ — ${SUB}}"
+          PRE=""
+          case "$TAG" in *-*) PRE="--prerelease" ;; esac
+          gh release create "$TAG" --draft $PRE --title "$TITLE" \
+            --notes-file "docs/releases/${TAG}.md" dist/*

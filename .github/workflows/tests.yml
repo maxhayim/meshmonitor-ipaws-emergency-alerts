@@ -1,0 +1,41 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Python 3.8 is the minimum supported version; newer runner images no longer ship it.
+          - os: ubuntu-22.04
+            python-version: "3.8"
+          - os: ubuntu-latest
+            python-version: "3.12"
+          - os: ubuntu-latest
+            python-version: "3.13"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install test dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Syntax check
+        run: python -m py_compile ipaws_emergency_alerts.py
+      - name: Run tests (offline)
+        run: python -m pytest -q
+      - name: Demo mode smoke test
+        run: IPAWS_MODE=demo IPAWS_DATA_DIR="$RUNNER_TEMP/ipaws" python ipaws_emergency_alerts.py
+      - name: Timer Trigger smoke test (demo mode never transmits)
+        run: TIMER_NAME=IPAWS IPAWS_DATA_DIR="$RUNNER_TEMP/ipaws" python ipaws_emergency_alerts.py | python -c "import json,sys; assert json.load(sys.stdin) == {'response': ''}"
+      - name: MeshMonitor JSON smoke test
+        run: MESSAGE='!ipaws help' IPAWS_DATA_DIR="$RUNNER_TEMP/ipaws" python ipaws_emergency_alerts.py | python -c "import json,sys; json.load(sys.stdin)"
