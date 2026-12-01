@@ -36,6 +36,8 @@ jobs:
       - name: Demo mode smoke test
         run: IPAWS_MODE=demo IPAWS_DATA_DIR="$RUNNER_TEMP/ipaws" python ipaws_emergency_alerts.py
       - name: Timer Trigger smoke test (demo mode never transmits)
-        run: TIMER_NAME=IPAWS IPAWS_DATA_DIR="$RUNNER_TEMP/ipaws" python ipaws_emergency_alerts.py | python -c "import json,sys; assert json.load(sys.stdin) == {'response': ''}"
+        run: |
+          TIMER_NAME=IPAWS IPAWS_DATA_DIR="$RUNNER_TEMP/ipaws" python ipaws_emergency_alerts.py > timer.json
+          python -c "import json; assert json.load(open('timer.json')) == {'response': ''}"
       - name: MeshMonitor JSON smoke test
         run: MESSAGE='!ipaws help' IPAWS_DATA_DIR="$RUNNER_TEMP/ipaws" python ipaws_emergency_alerts.py | python -c "import json,sys; json.load(sys.stdin)"
