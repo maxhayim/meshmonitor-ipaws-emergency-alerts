@@ -3,10 +3,11 @@
 All notable changes to IPAWS Emergency Alerts are documented here.
 This project uses [Semantic Versioning](https://semver.org/) with its own version sequence.
 
-## [Unreleased]
+## [v1.1.0] — 2026-12-31
 
 ### Added
 - `--instance=NAME` script argument. Each instance keeps its own data folder (`IPAWS_DATA_DIR` with `_NAME` appended), so two Timer Triggers running the script, for example one on Meshtastic and one on MeshCore, never share a record of what was sent and both get every alert. Without the argument nothing changes. A name that is not 1-32 letters, digits, `-` or `_` is reported, not replaced.
+- README **Mesh etiquette** section: what the script sends, how long its messages are, which channel to use (never the default public channel), the timer interval it is meant for, and the cooldown to set, following MeshMonitor's [Bot, Script and Add-on Etiquette](https://meshmonitor.org/features/bot-etiquette).
 
 ## [v1.0.0] — 2026-12-01
 

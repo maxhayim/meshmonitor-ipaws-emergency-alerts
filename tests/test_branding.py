@@ -10,7 +10,7 @@ from conftest import ROOT, ipaws
 
 TEXT_EXT = (".py", ".md", ".txt", ".example", ".yml", ".yaml", ".svg")
 REPO = "github.com/maxhayim/meshmonitor-ipaws-emergency-alerts"
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 
 def repo_files():

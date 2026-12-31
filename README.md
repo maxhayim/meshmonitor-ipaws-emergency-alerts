@@ -12,7 +12,7 @@
     <img src="https://img.shields.io/badge/License-MIT-green" alt="License">
   </a>
   <a href="https://github.com/maxhayim/meshmonitor-ipaws-emergency-alerts/releases">
-    <img src="https://img.shields.io/badge/Release-v1.0.0-orange" alt="Release">
+    <img src="https://img.shields.io/badge/Release-v1.1.0-orange" alt="Release">
   </a>
   <a href="https://github.com/maxhayim/meshmonitor-ipaws-emergency-alerts/actions/workflows/tests.yml">
     <img src="https://github.com/maxhayim/meshmonitor-ipaws-emergency-alerts/actions/workflows/tests.yml/badge.svg" alt="Tests">
@@ -323,6 +323,19 @@ IPAWS Emergency Alerts never transmits on radios directly.
 ## 🌍 Remote Access (VPN)
 
 If you host MeshMonitor or the settings page at home, reach it securely with a VPN such as **Tailscale**: no port forwarding, encrypted, and it works behind NAT / CGNAT. The settings page binds to `127.0.0.1` by default and refuses to start on any other address unless `IPAWS_SETTINGS_PASSWORD` is set. Never expose it to the open internet. Tailscale is optional.
+
+---
+
+## Mesh etiquette
+
+This script follows MeshMonitor's [Bot, Script and Add-on Etiquette](https://meshmonitor.org/features/bot-etiquette). Before you turn it on, ask your local mesh group where automated messages belong.
+
+- **What it sends:** one message per new public alert for your counties (a cancel or update only when it changes), and replies to `!ipaws` commands.
+- **Length:** each message fits in one packet: 200 characters or less (`max_len`; 120 is a good value for MeshCore).
+- **Where:** an agreed alerts channel (for example `PublicAlert` on Meshtastic or `#PublicAlert` on MeshCore), or answer `!ipaws` by DM. Never the default public channel (Meshtastic LongFast primary, MeshCore Public) unless your mesh says it's fine.
+- **Timer interval:** every 5 minutes. It checks the feed that often but sends only when there is a new alert; most runs send nothing.
+- **Cooldown:** set a cooldown on the `!ipaws` Auto Responder trigger, preferably per node. Timer Triggers have no cooldown; the script's ledger sends each alert once.
+- **When it has nothing to say** (no new alert, a feed is down, bad input), it sends nothing. Errors go to the log, never to the mesh.
 
 ---
 

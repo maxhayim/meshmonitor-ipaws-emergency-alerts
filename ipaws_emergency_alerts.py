@@ -3,11 +3,11 @@
 #   name: IPAWS Emergency Alerts
 #   emoji: 🚨
 #   language: Python
-#   version: 1.0.0
+#   version: 1.1.0
 #   author: maxhayim
 #   source: maxhayim/meshmonitor-ipaws-emergency-alerts/ipaws_emergency_alerts.py
 """
-IPAWS Emergency Alerts — v1.0.0
+IPAWS Emergency Alerts — v1.1.0
 
 A lightweight MeshMonitor script that relays public FEMA IPAWS Common Alerting
 Protocol (CAP) alerts as short, emoji-led messages over Meshtastic, MeshCore,
@@ -73,7 +73,7 @@ try:
 except Exception:  # pragma: no cover - Windows
     fcntl = None  # type: ignore
 
-IPAWS_VERSION = "v1.0.0"
+IPAWS_VERSION = "v1.1.0"
 IPAWS_NAME = "IPAWS Emergency Alerts"
 IPAWS_SOURCE = "ipaws-emergency-alerts"
 IPAWS_REPO_URL = "https://github.com/maxhayim/meshmonitor-ipaws-emergency-alerts"

@@ -37,7 +37,7 @@ def test_save_and_reload_survives_restart(tmp_path):
     assert s2.values["states"] == ["12", "48"] and s2.values["counties"] == ["27003"]
     assert "SVA" in s2.values["event_codes"] and s2.values["languages"] == ["es-US", "en-US"]
     stored = json.load(open(os.path.join(str(tmp_path), "settings.json")))
-    assert stored["version"] == "v1.0.0" and stored["settings"]["relay_enabled"] is True
+    assert stored["version"] == "v1.1.0" and stored["settings"]["relay_enabled"] is True
 
 
 def test_invalid_values_rejected_and_nothing_written(tmp_path):
@@ -185,7 +185,7 @@ def test_geo_search_and_status(server):
     res = json.loads(req(base + "/api/geo/search?q=anoka")[1])["results"]
     assert {"type": "county", "code": "27003", "label": "Anoka County, MN"} in res
     st = json.loads(req(base + "/api/status")[1])
-    assert st["relay"] is False and st["history"] == [] and st["version"] == "v1.0.0"
+    assert st["relay"] is False and st["history"] == [] and st["version"] == "v1.1.0"
 
 
 def test_post_requires_csrf_json_and_same_origin(server):

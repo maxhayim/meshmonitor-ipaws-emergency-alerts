@@ -91,7 +91,7 @@ def test_sources_command(make_engine):
     eng, _, _ = make_engine({"relay_enabled": False}, [feed(TOR)])
     run_cmd(eng, "!ipaws")
     r = run_cmd(eng, "!ipaws sources")
-    assert r.startswith("🚨 IPAWS v1.0.0 | live | feed public@apps.fema.gov | ok 0M | relay off")
+    assert r.startswith("🚨 IPAWS v1.1.0 | live | feed public@apps.fema.gov | ok 0M | relay off")
     assert "not FEMA-affiliated" in r
 
 
@@ -246,6 +246,6 @@ def test_standalone_demo_prints_labeled_simulated_alerts(tmp_path):
 def test_version_and_help_flags():
     script = os.path.join(ROOT, "ipaws_emergency_alerts.py")
     p = subprocess.run([sys.executable, script, "--version"], capture_output=True, text=True, timeout=30)
-    assert p.stdout.strip() == "IPAWS Emergency Alerts v1.0.0"
+    assert p.stdout.strip() == "IPAWS Emergency Alerts v1.1.0"
     p = subprocess.run([sys.executable, script, "--help"], capture_output=True, text=True, timeout=30)
     assert "Not affiliated with FEMA or DHS" in p.stdout and "--serve" in p.stdout
