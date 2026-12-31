@@ -328,7 +328,10 @@ If you host MeshMonitor or the settings page at home, reach it securely with a V
 
 ## Mesh etiquette
 
-This script follows MeshMonitor's [Bot, Script and Add-on Etiquette](https://meshmonitor.org/features/bot-etiquette). Before you turn it on, ask your local mesh group where automated messages belong.
+This script follows MeshMonitor's [Bot, Script and Add-on Etiquette](https://meshmonitor.org/features/bot-etiquette). **Before you turn it on:**
+
+1. **Check with your local mesh group.** Ask whether they want public emergency alerts on the mesh, and which channel they use for them. Someone may already run the same alerts: join their channel instead of adding a second copy.
+2. **Set up a channel for these alerts** if your mesh doesn't have one, for example `PublicAlert` on Meshtastic (no `#`, 11 characters at most) or `#PublicAlert` on MeshCore. People who want the alerts add the channel, and everyone else never hears them.
 
 - **What it sends:** one message per new public alert for your counties (a cancel or update only when it changes), and replies to `!ipaws` commands.
 - **Length:** each message fits in one packet: 200 characters or less (`max_len`; 120 is a good value for MeshCore).
