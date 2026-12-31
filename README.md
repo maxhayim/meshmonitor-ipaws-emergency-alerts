@@ -242,6 +242,7 @@ IPAWS Emergency Alerts uses MeshMonitor's **Auto Responder** and **Timer Trigger
 - Messages ≤ 200 characters (`max_len`, MeshMonitor's documented limit), emoji-led
 - Time zone falls back to MeshMonitor's `TZ`
 - Settings, history and ledger in `/data/scripts/ipaws_data`, separate from other scripts
+- Running it from two timers (for example one on Meshtastic and one on MeshCore)? Give one of them `--instance=meshtastic` in **Script arguments**. It then keeps its own folder (`ipaws_data_meshtastic`), so both timers get every alert
 - A file lock keeps a Timer Trigger and an Auto Responder that run at the same moment from relaying the same alert twice
 
 ```bash

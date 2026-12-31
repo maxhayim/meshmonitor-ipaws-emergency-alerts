@@ -3,6 +3,11 @@
 All notable changes to IPAWS Emergency Alerts are documented here.
 This project uses [Semantic Versioning](https://semver.org/) with its own version sequence.
 
+## [Unreleased]
+
+### Added
+- `--instance=NAME` script argument. Each instance keeps its own data folder (`IPAWS_DATA_DIR` with `_NAME` appended), so two Timer Triggers running the script, for example one on Meshtastic and one on MeshCore, never share a record of what was sent and both get every alert. Without the argument nothing changes. A name that is not 1-32 letters, digits, `-` or `_` is reported, not replaced.
+
 ## [v1.0.0] — 2026-12-01
 
 Initial release: FEMA IPAWS public alerts for MeshMonitor.

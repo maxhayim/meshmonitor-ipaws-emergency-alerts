@@ -824,8 +824,47 @@ class Settings:
         return int(self.values["max_len"])
 
 
+# ---------------------------------------------------------------------------
+# --instance: one data folder per timer
+# ---------------------------------------------------------------------------
+
+INSTANCE_RE = re.compile(r"[A-Za-z0-9_-]{1,32}")
+
+
+def instance_name(argv: Optional[List[str]] = None) -> str:
+    """The NAME from `--instance=NAME` (or `--instance NAME`), or "".
+
+    A MeshMonitor timer passes it in its Script arguments. Each instance keeps
+    its own data folder, so two timers running this script (for example one on
+    Meshtastic and one on MeshCore) never share a record of what was sent.
+    Raises ValueError for a name that is not 1-32 letters, digits, - or _.
+    """
+    args = sys.argv[1:] if argv is None else argv
+    for i, arg in enumerate(args):
+        if arg.startswith("--instance="):
+            name = arg.split("=", 1)[1].strip()
+        elif arg == "--instance" and i + 1 < len(args):
+            name = args[i + 1].strip()
+        else:
+            continue
+        if not INSTANCE_RE.fullmatch(name):
+            raise ValueError(f"--instance must be 1-32 letters, digits, - or _ (got {name!r})")
+        return name
+    return ""
+
+
+def with_instance(path: str, argv: Optional[List[str]] = None) -> str:
+    """`path` with `_NAME` appended when `--instance=NAME` was given."""
+    name = instance_name(argv)
+    return f"{path.rstrip(os.sep)}_{name}" if name else path
+
+
 def data_dir_from_env(env: Dict[str, str]) -> str:
-    return (env.get("IPAWS_DATA_DIR") or "").strip() or os.path.join(SCRIPT_DIR, "ipaws_data")
+    base = (env.get("IPAWS_DATA_DIR") or "").strip() or os.path.join(SCRIPT_DIR, "ipaws_data")
+    try:
+        return with_instance(base)
+    except ValueError as e:
+        raise SystemExit(f"IPAWS: {e}")
 
 
 def load_settings(env: Optional[Dict[str, str]] = None, data_dir: Optional[str] = None) -> Settings:
